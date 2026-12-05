@@ -598,7 +598,7 @@
     populateFormDepartments("", false);
     document.getElementById("form-hire-date").max = Utils.todayISO();
     showEmployeeModal();
-    window.setTimeout(() => document.getElementById("form-employee-no").focus(), 30);
+    document.getElementById("form-employee-no").focus();
   }
 
   function openEditModal(employee, trigger) {
@@ -623,7 +623,7 @@
     document.getElementById("form-hire-date").max = Utils.todayISO();
 
     showEmployeeModal();
-    window.setTimeout(() => form.name.focus(), 30);
+    form.name.focus();
   }
 
   function showEmployeeModal() {
@@ -649,7 +649,7 @@
     Utils.setAlert(elements.deleteError, "");
     elements.deleteModal.hidden = false;
     document.body.classList.add("modal-open");
-    window.setTimeout(() => elements.cancelDelete.focus(), 30);
+    elements.cancelDelete.focus();
   }
 
   function closeDeleteModal(force = false) {
