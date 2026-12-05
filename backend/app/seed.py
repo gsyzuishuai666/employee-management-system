@@ -59,15 +59,25 @@ def ensure_admin(conn: sqlite3.Connection) -> None:
 
 
 def seed_demo_employees(conn: sqlite3.Connection) -> None:
-    total = conn.execute("SELECT COUNT(*) FROM employees").fetchone()[0]
-    if total:
+    """Seed demo rows only once, even if the user later deletes every employee."""
+    seeded = conn.execute(
+        "SELECT 1 FROM app_meta WHERE key = 'demo_seeded'"
+    ).fetchone()
+    if seeded:
         return
-    conn.executemany(
-        """
-        INSERT INTO employees
-            (employee_no, name, department, position, phone, hire_date, status)
-        VALUES
-            (:employee_no, :name, :department, :position, :phone, :hire_date, :status)
-        """,
-        DEMO_EMPLOYEES,
+
+    total = conn.execute("SELECT COUNT(*) FROM employees").fetchone()[0]
+    if not total:
+        conn.executemany(
+            """
+            INSERT INTO employees
+                (employee_no, name, department, position, phone, hire_date, status)
+            VALUES
+                (:employee_no, :name, :department, :position, :phone, :hire_date, :status)
+            """,
+            DEMO_EMPLOYEES,
+        )
+
+    conn.execute(
+        "INSERT OR REPLACE INTO app_meta (key, value) VALUES ('demo_seeded', '1')"
     )

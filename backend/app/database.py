@@ -9,6 +9,11 @@ from .config import DATA_DIR, DB_PATH
 from .seed import ensure_admin, seed_demo_employees
 
 SCHEMA = """
+CREATE TABLE IF NOT EXISTS app_meta (
+    key   TEXT PRIMARY KEY,
+    value TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS users (
     id            INTEGER PRIMARY KEY AUTOINCREMENT,
     username      TEXT NOT NULL UNIQUE,
