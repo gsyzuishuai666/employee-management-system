@@ -15,7 +15,13 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
-from .config import APP_NAME, APP_VERSION, COOKIE_NAME, FRONTEND_DIR
+from .config import (
+    APP_NAME,
+    APP_VERSION,
+    COOKIE_NAME,
+    COOKIE_SAMESITE,
+    FRONTEND_DIR,
+)
 from .database import init_db
 from .routers import auth, employees, stats
 from .security import TokenError, decode_access_token
@@ -155,6 +161,13 @@ def statistics_page(request: Request):
     if not _has_valid_session(request):
         return _login_redirect(request)
     return _serve_page("statistics.html")
+
+
+@app.get("/logout", include_in_schema=False)
+def logout_page() -> RedirectResponse:
+    response = RedirectResponse("/login?logged_out=1", status_code=303)
+    response.delete_cookie(COOKIE_NAME, path="/", samesite=COOKIE_SAMESITE)
+    return response
 
 
 @app.get("/favicon.svg", include_in_schema=False)

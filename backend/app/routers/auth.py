@@ -57,7 +57,8 @@ def me(current_user: dict[str, object] = Depends(get_current_user)) -> UserOut:
 
 
 @router.post("/logout", status_code=status.HTTP_204_NO_CONTENT, summary="退出登录")
-def logout(response: Response) -> Response:
+def logout() -> Response:
+    response = Response(status_code=status.HTTP_204_NO_CONTENT)
     response.delete_cookie(COOKIE_NAME, path="/", samesite=COOKIE_SAMESITE)
     response.headers["Cache-Control"] = "no-store"
     return response
