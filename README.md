@@ -210,6 +210,8 @@ employee-management-system/
 | PUT | `/api/employees/{id}` | 更新员工 | 是 |
 | DELETE | `/api/employees/{id}` | 删除员工（204） | 是 |
 
+> `PUT /api/employees/{id}` 是**整体替换**语义：请求体必须携带完整的员工对象（含 `employee_no`、`name` 等全部必填字段）。仅传部分字段（如只有 `{"position": "xx"}`）会返回 422「工号不能为空」等缺失字段错误；项目未提供 PATCH 部分更新接口。
+
 `GET /api/employees` 查询参数：
 
 | 参数 | 类型 | 默认 | 说明 |
@@ -280,20 +282,22 @@ employee-management-system/
 ```bash
 cd backend
 pip install -r requirements-dev.txt
-pytest
+python -m pytest
 ```
+
+> `run.bat` / `run.sh` 只安装运行时依赖（`requirements.txt`）。若当前 `.venv` 是由启动脚本创建的，请先补装一次开发依赖（`requirements-dev.txt` 已包含运行时依赖），否则会提示 `No module named pytest`。
 
 测试使用独立的临时数据目录，不会污染 `backend/data/employee.db`。覆盖范围：
 
-- 登录成功 / 失败、JWT 与 HttpOnly Cookie、篡改 Token 被拒绝
+- 登录成功 / 失败、JWT 与 HttpOnly Cookie、篡改 / 非 ASCII 畸形 Token 被拒绝
 - 未登录访问页面 303 跳转、API 返回 401
 - 退出登录（API 与页面路由）清理登录态
 - 员工默认分页、末页数量、排序、姓名搜索、部门筛选、组合查询
-- 新增 / 查询 / 编辑 / 删除完整链路、工号重复 409（不区分大小写）
+- 新增 / 查询 / 编辑 / 删除完整链路、删除不存在员工 404、工号重复 409（不区分大小写）
 - 手机号、日期、姓名、工号的前后端校验
 - 部门统计总数守恒、在职 / 离职拆分、平均时长与排序
 
-本次交付实测：`19 passed`。
+本次交付实测：`21 passed`。
 
 ---
 
@@ -301,11 +305,13 @@ pytest
 
 仓库按可运行的功能增量拆分提交，便于回溯开发过程：
 
-1. `feat: 搭建 FastAPI 后端与员工管理 API` —— 数据层、鉴权、CRUD、统计接口
-2. `feat: 实现登录页与前端鉴权流程` —— 登录页、公共样式与 fetch / 登录态封装
-3. `feat: 实现员工档案列表与增删改查交互` —— 搜索、筛选、分页、弹窗表单、删除确认
-4. `feat: 实现部门统计页与可视化` —— KPI、横向柱状图、明细表
-5. `test/docs: 补充自动化测试、启动脚本与说明文档` —— pytest、`run.sh` / `run.bat`、README
+1. 后端骨架：FastAPI 应用、SQLite 数据层、鉴权、员工 CRUD 与统计接口；
+2. 登录页与前端鉴权：登录流程、公共样式、fetch 封装与页面级访问守卫；
+3. 员工档案与部门统计：搜索、筛选、分页、弹窗表单、删除确认与可视化；
+4. 交付配套：自动化测试、一键启动脚本、依赖锁定与说明文档；
+5. 交付前修复与清理：非 ASCII 凭证健壮性、登出链路统一、未使用代码与样式清理。
+
+具体提交记录与提交信息见 `git log`。
 
 ---
 
@@ -318,3 +324,5 @@ pytest
 **局域网其他电脑打不开？** 确认服务以 `--host 0.0.0.0` 启动，并放行本机防火墙的对应端口。
 
 **忘记密码？** 删除 `backend/data/employee.db` 后重启会按 `EMS_ADMIN_USERNAME` / `EMS_ADMIN_PASSWORD` 重新初始化（会清空员工数据）。生产环境建议首次部署时通过环境变量设置强密码。
+
+**删除员工时 Network 面板出现 `net::ERR_ABORTED`？** 正常现象。删除接口按 REST 规范返回 `204 No Content`（空响应体），Chromium DevTools 有时会把这类请求标记为 `net::ERR_ABORTED`，不代表请求失败——实际状态码为 204、数据已删除，前端也不会报错，无需处理。
