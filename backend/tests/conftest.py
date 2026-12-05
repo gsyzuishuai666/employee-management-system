@@ -7,6 +7,7 @@ application so tests never touch the developer's real database.
 from __future__ import annotations
 
 import os
+import secrets
 import shutil
 import tempfile
 from collections.abc import Generator
@@ -16,7 +17,7 @@ import pytest
 
 TEST_DATA_DIR = Path(tempfile.mkdtemp(prefix="ems-tests-"))
 os.environ["EMS_DATA_DIR"] = str(TEST_DATA_DIR)
-os.environ["EMS_SECRET_KEY"] = "test-secret-key-not-for-production"
+os.environ["EMS_SECRET_KEY"] = secrets.token_urlsafe(48)
 
 from fastapi.testclient import TestClient  # noqa: E402
 
