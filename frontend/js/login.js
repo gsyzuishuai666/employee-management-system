@@ -62,6 +62,8 @@
       Utils.setAlert(alertBox, "登录状态已过期，请重新登录。", "warning");
       usernameInput.focus();
     } else if (params.get("logged_out") === "1") {
+      // Direct visits to /logout only clear the cookie; also drop any locally stored token.
+      Api.clearSession();
       Utils.toast("已安全退出登录", "success");
       usernameInput.focus();
     }

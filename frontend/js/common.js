@@ -179,8 +179,12 @@
     });
 
     document.querySelectorAll("[data-logout]").forEach((button) => {
-      button.addEventListener("click", () => {
-        Api.clearSession();
+      button.addEventListener("click", async () => {
+        try {
+          await Api.logout();
+        } catch (_error) {
+          /* The redirect below still hits /logout, which removes the HttpOnly cookie. */
+        }
         window.location.assign("/logout");
       });
     });
