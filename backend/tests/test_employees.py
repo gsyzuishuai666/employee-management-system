@@ -82,8 +82,6 @@ def test_create_requires_valid_phone_date_and_name(
 def test_full_crud_cycle(
     auth_client: TestClient, sample_employee: dict[str, object]
 ) -> None:
-    auth_client.delete("/api/employees/999999")  # No-op, keeps the suite rerunnable.
-
     created = auth_client.post("/api/employees", json=sample_employee)
     assert created.status_code == 201, created.text
     employee = created.json()
@@ -120,6 +118,12 @@ def test_full_crud_cycle(
 
     assert auth_client.get(f"/api/employees/{employee_id}").status_code == 404
     assert auth_client.get("/api/employees").json()["total"] == 28
+
+
+def test_delete_missing_employee_returns_404(auth_client: TestClient) -> None:
+    response = auth_client.delete("/api/employees/999999")
+    assert response.status_code == 404
+    assert "不存在" in response.json()["detail"]
 
 
 def test_duplicate_employee_no_is_case_insensitive(
