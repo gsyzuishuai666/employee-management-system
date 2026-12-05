@@ -29,7 +29,6 @@
     totalPages: 0,
     departments: [],
     hasLoaded: false,
-    loading: false,
     requestId: 0,
   };
 
@@ -264,7 +263,6 @@
 
   async function loadEmployees() {
     const requestId = ++state.requestId;
-    state.loading = true;
     elements.listCard.setAttribute("aria-busy", "true");
 
     if (state.hasLoaded) {
@@ -298,7 +296,6 @@
       renderErrorState(error.message || "员工数据加载失败");
     } finally {
       if (requestId === state.requestId) {
-        state.loading = false;
         elements.listCard.classList.remove("is-refreshing");
         elements.listCard.setAttribute("aria-busy", "false");
       }

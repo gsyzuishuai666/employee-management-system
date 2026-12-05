@@ -102,10 +102,6 @@ class EmployeePage(BaseModel):
     total_pages: int
 
 
-class DepartmentOption(BaseModel):
-    name: str
-
-
 class DepartmentStat(BaseModel):
     department: str
     headcount: int

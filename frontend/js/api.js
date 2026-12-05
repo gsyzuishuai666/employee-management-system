@@ -77,11 +77,8 @@
   }
 
   function errorMessage(data, fallback) {
-    if (data && typeof data === "object") {
-      if (typeof data.detail === "string") return data.detail;
-      if (Array.isArray(data.detail) && data.detail.length) {
-        return data.detail[0].msg || fallback;
-      }
+    if (data && typeof data === "object" && typeof data.detail === "string") {
+      return data.detail;
     }
     return fallback;
   }
@@ -164,10 +161,6 @@
     return request(`/employees?${query.toString()}`);
   }
 
-  async function getEmployee(id) {
-    return request(`/employees/${encodeURIComponent(id)}`);
-  }
-
   async function createEmployee(payload) {
     return request("/employees", { method: "POST", body: payload });
   }
@@ -203,7 +196,6 @@
     login,
     logout,
     getEmployees,
-    getEmployee,
     createEmployee,
     updateEmployee,
     deleteEmployee,
