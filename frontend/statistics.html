@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>部门统计 · 员工管理系统</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="app-body">
+  <a class="skip-link" href="#main-content">跳转到主要内容</a>
+
+  <div class="app-shell">
+    <div class="sidebar-backdrop" data-sidebar-backdrop aria-hidden="true"></div>
+
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+      <a class="brand" href="/employees" aria-label="员工管理系统首页">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="8" r="3.2" fill="currentColor"/>
+            <path d="M5.8 19.5c.3-4 3-6.2 6.2-6.2s5.9 2.2 6.2 6.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand__copy">
+          <strong>员工管理系统</strong>
+          <small>HR MANAGEMENT</small>
+        </span>
+      </a>
+
+      <p class="sidebar-section-label">工作台</p>
+      <nav class="sidebar-nav">
+        <a class="nav-link" href="/employees">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 19.5c.4-4.5 3.3-7 7.5-7s7.1 2.5 7.5 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="7.5" r="3.4" stroke="currentColor" stroke-width="1.7"/></svg>
+          <span>员工档案</span>
+        </a>
+        <a class="nav-link is-active" href="/statistics" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 19.5h15M7.5 16v-4.5h3V16M13.5 16V7.8h3V16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>部门统计</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-note">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.7 18.6 6v5c0 4-2.7 7.2-6.6 8.5C8.1 18.2 5.4 15 5.4 11V6L12 3.7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9.3 11.9 1.8 1.8 3.6-3.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p><strong>内部系统</strong>数据仅限授权人员查看</p>
+      </div>
+
+      <div class="sidebar-footer">
+        <span class="sidebar-avatar" aria-hidden="true">管</span>
+        <span class="sidebar-user">
+          <strong data-username>管理员</strong>
+          <span>系统管理员</span>
+        </span>
+        <button class="icon-button" type="button" data-logout aria-label="退出登录" title="退出登录">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 8V5.8A1.8 1.8 0 0 0 12.7 4H6.3a1.8 1.8 0 0 0-1.8 1.8v12.4A1.8 1.8 0 0 0 6.3 20h6.4a1.8 1.8 0 0 0 1.8-1.8V16M10 12h9.5m-3-3 3 3-3 3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" type="button" data-sidebar-toggle aria-controls="sidebar" aria-expanded="false" aria-label="打开导航菜单">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <div class="topbar-path">
+          <span>工作台</span>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <strong>部门统计</strong>
+        </div>
+        <div class="topbar-actions">
+          <span class="topbar-date">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.2" stroke="currentColor" stroke-width="1.6"/><path d="M8 3.8v3.4M16 3.8v3.4M4 10h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span data-current-date></span>
+          </span>
+          <span class="topbar-divider" aria-hidden="true"></span>
+          <div class="topbar-user">
+            <span class="topbar-avatar" aria-hidden="true">管</span>
+            <span class="topbar-user-name" data-username>管理员</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-content" id="main-content">
+        <div class="page-header">
+          <div>
+            <h1>部门统计</h1>
+            <p>从部门维度了解团队规模与人员稳定性。</p>
+          </div>
+          <div class="page-header__actions">
+            <button class="btn btn--secondary" id="refresh-stats-btn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 0 0-13.8-5.4L4 8M4 4v4h4M4 13a8 8 0 0 0 13.8 5.4L20 16m0 4v-4h-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              刷新数据
+            </button>
+          </div>
+        </div>
+
+        <div class="form-alert stats-page-alert" id="stats-alert" role="alert" hidden></div>
+
+        <section class="stats-summary" aria-label="人员概览">
+          <article class="stat-card">
+            <div class="stat-card__top">
+              <span class="stat-label">员工总数</span>
+              <span class="stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M4.5 19.5c.4-4.2 3-6.7 7.5-6.7s7.1 2.5 7.5 6.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="7.7" r="3.2" stroke="currentColor" stroke-width="1.6"/><path d="M17.5 9.2a2.4 2.4 0 0 1 0 4.7M19.8 19.5c-.1-1.9-.7-3.4-1.7-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </span>
+            </div>
+            <div class="stat-value" id="stat-total"><span class="skeleton" style="width:54px;height:26px;margin:3px 0"></span></div>
+            <p class="stat-foot" id="stat-total-foot">正在读取员工数据…</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-card__top">
+              <span class="stat-label">在职员工</span>
+              <span class="stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><circle cx="10" cy="8" r="3.3" stroke="currentColor" stroke-width="1.6"/><path d="M3.8 19.5c.3-4 2.8-6.4 6.2-6.4 1.7 0 3.2.6 4.3 1.8M15 15.2l2 2 3.3-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+            <div class="stat-value" id="stat-active"><span class="skeleton" style="width:54px;height:26px;margin:3px 0"></span></div>
+            <p class="stat-foot" id="stat-active-foot">正在读取员工数据…</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-card__top">
+              <span class="stat-label">部门数量</span>
+              <span class="stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M4 20V8l8-4 8 4v12M9 20v-5h6v5M4 20h16" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 10h.1M12 10h.1M15.5 10h.1M8.5 12.5h.1M15.5 12.5h.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </span>
+            </div>
+            <div class="stat-value" id="stat-departments"><span class="skeleton" style="width:42px;height:26px;margin:3px 0"></span></div>
+            <p class="stat-foot" id="stat-departments-foot">正在读取部门数据…</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-card__top">
+              <span class="stat-label">平均在职时长</span>
+              <span class="stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.3" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5V12l3.1 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+            <div class="stat-value stat-value--text" id="stat-tenure"><span class="skeleton" style="width:70px;height:26px;margin:3px 0"></span></div>
+            <p class="stat-foot" id="stat-tenure-foot">按在职员工计算</p>
+          </article>
+        </section>
+
+        <div class="stats-grid">
+          <section class="panel" aria-labelledby="chart-title">
+            <header class="panel__header">
+              <div>
+                <h2 id="chart-title">部门人员分布</h2>
+                <p>按部门汇总在册员工人数</p>
+              </div>
+              <span class="panel__meta" id="chart-updated">数据加载中</span>
+            </header>
+
+            <div class="chart-body" id="chart-body" role="group" aria-label="部门人数柱状图">
+              <div class="bar-row">
+                <span class="skeleton" style="width:38px"></span>
+                <div class="bar-track"><div class="skeleton" style="width:72%;height:11px"></div></div>
+                <span class="skeleton" style="width:12px"></span>
+              </div>
+              <div class="bar-row">
+                <span class="skeleton" style="width:38px"></span>
+                <div class="bar-track"><div class="skeleton" style="width:92%;height:11px"></div></div>
+                <span class="skeleton" style="width:12px"></span>
+              </div>
+              <div class="bar-row">
+                <span class="skeleton" style="width:38px"></span>
+                <div class="bar-track"><div class="skeleton" style="width:65%;height:11px"></div></div>
+                <span class="skeleton" style="width:12px"></span>
+              </div>
+              <div class="bar-row">
+                <span class="skeleton" style="width:38px"></span>
+                <div class="bar-track"><div class="skeleton" style="width:48%;height:11px"></div></div>
+                <span class="skeleton" style="width:12px"></span>
+              </div>
+              <div class="bar-row">
+                <span class="skeleton" style="width:38px"></span>
+                <div class="bar-track"><div class="skeleton" style="width:40%;height:11px"></div></div>
+                <span class="skeleton" style="width:12px"></span>
+              </div>
+            </div>
+            <p class="chart-note">柱长按在册人数绘制；将鼠标移到柱条上可查看在职与离职明细。</p>
+          </section>
+
+          <section class="panel" aria-labelledby="detail-title">
+            <header class="panel__header">
+              <div>
+                <h2 id="detail-title">部门明细</h2>
+                <p>人数结构与平均在职时长一览</p>
+              </div>
+            </header>
+            <div class="table-scroll">
+              <table class="stats-table" aria-label="部门统计明细表">
+                <thead>
+                  <tr>
+                    <th scope="col">部门</th>
+                    <th scope="col">总人数</th>
+                    <th scope="col">在职 / 离职</th>
+                    <th scope="col">平均在职时长</th>
+                  </tr>
+                </thead>
+                <tbody id="department-table-body">
+                  <tr class="stats-skeleton-table">
+                    <td><span class="skeleton" style="width:42px"></span></td>
+                    <td><span class="skeleton" style="width:20px;margin-left:auto"></span></td>
+                    <td><span class="skeleton" style="width:64px;margin-left:auto"></span></td>
+                    <td><span class="skeleton" style="width:54px;margin-left:auto"></span></td>
+                  </tr>
+                  <tr class="stats-skeleton-table">
+                    <td><span class="skeleton" style="width:42px"></span></td>
+                    <td><span class="skeleton" style="width:20px;margin-left:auto"></span></td>
+                    <td><span class="skeleton" style="width:64px;margin-left:auto"></span></td>
+                    <td><span class="skeleton" style="width:54px;margin-left:auto"></span></td>
+                  </tr>
+                  <tr class="stats-skeleton-table">
+                    <td><span class="skeleton" style="width:42px"></span></td>
+                    <td><span class="skeleton" style="width:20px;margin-left:auto"></span></td>
+                    <td><span class="skeleton" style="width:64px;margin-left:auto"></span></td>
+                    <td><span class="skeleton" style="width:54px;margin-left:auto"></span></td>
+                  </tr>
+                  <tr class="stats-skeleton-table">
+                    <td><span class="skeleton" style="width:42px"></span></td>
+                    <td><span class="skeleton" style="width:20px;margin-left:auto"></span></td>
+                    <td><span class="skeleton" style="width:64px;margin-left:auto"></span></td>
+                    <td><span class="skeleton" style="width:54px;margin-left:auto"></span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-note">平均在职时长按在职员工的入职日期计算，截至今日。</p>
+          </section>
+        </div>
+      </main>
+
+      <footer class="app-footer">
+        <span>© <span data-current-year>2026</span> 员工管理系统</span>
+        <span>Internal use only · v1.0</span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast-root" id="toast-root" aria-live="polite" aria-atomic="false"></div>
+  <script src="/js/api.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/statistics.js"></script>
+</body>
+</html>
