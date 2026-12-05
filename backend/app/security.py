@@ -78,7 +78,10 @@ def decode_access_token(token: str) -> dict[str, Any]:
     except ValueError as exc:
         raise TokenError("登录凭证无效") from exc
 
-    signing_input = f"{header_part}.{payload_part}".encode("ascii")
+    try:
+        signing_input = f"{header_part}.{payload_part}".encode("ascii")
+    except UnicodeEncodeError as exc:
+        raise TokenError("登录凭证无效") from exc
     expected = hmac.new(
         SECRET_KEY.encode("utf-8"), signing_input, hashlib.sha256
     ).digest()

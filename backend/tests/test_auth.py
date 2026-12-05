@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import pytest
 from fastapi.testclient import TestClient
+
+from app.security import TokenError, decode_access_token
 
 from .conftest import ADMIN
 
@@ -88,3 +91,9 @@ def test_tampered_token_is_rejected(auth_client: TestClient) -> None:
         "/api/employees", headers={"Authorization": "Bearer not-a-real-token"}
     )
     assert response.status_code == 401
+
+
+def test_non_ascii_token_is_rejected() -> None:
+    """A malformed token must raise TokenError, not a UnicodeEncodeError."""
+    with pytest.raises(TokenError):
+        decode_access_token("é.x.y")
