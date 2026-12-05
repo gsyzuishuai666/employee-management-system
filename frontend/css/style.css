@@ -369,13 +369,6 @@ p {
   line-height: 1.45;
 }
 
-.field-hint {
-  display: block;
-  margin-top: 5px;
-  color: var(--muted-2);
-  font-size: 11.5px;
-}
-
 .input-shell {
   position: relative;
 }
@@ -460,12 +453,6 @@ p {
   border-color: #f0dfb9;
 }
 
-.form-alert--success {
-  color: var(--success);
-  background: var(--success-soft);
-  border-color: #cfe9dc;
-}
-
 .is-shaking {
   animation: shake 0.38s var(--ease);
 }
@@ -543,11 +530,6 @@ p {
 .toast--error .toast__icon {
   color: var(--danger);
   background: var(--danger-soft);
-}
-
-.toast--info .toast__icon {
-  color: var(--primary);
-  background: var(--primary-soft);
 }
 
 .toast__copy {
@@ -2426,14 +2408,6 @@ body.modal-open {
 
 .stats-page-alert {
   margin-bottom: 16px;
-}
-
-.page-header .last-updated {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--muted-2);
-  font-size: 10.5px;
 }
 
 /* =========================================================
